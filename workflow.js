@@ -105,7 +105,7 @@ function mountWorkflow(track) {
     if (started) return;
     started = true;
     try {
-      const { mountScene } = await import("./scene.js");
+      const { mountScene } = await import("./scene.js?v=2");
       scene = mountScene(sceneHost);
       scene?.setProgress(progress, phase);
     } catch (error) {

@@ -559,6 +559,13 @@
   }
 }
 
+@media (hover: none) and (pointer: coarse) {
+  .workflow-stage-caption {
+    background: #f9fbff;
+    backdrop-filter: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .workflow *,
   .workflow *::before,

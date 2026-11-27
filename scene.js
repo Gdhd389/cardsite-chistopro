@@ -811,7 +811,7 @@ function updateVacuum(vacuum, cleaner, pose, phase, progress, clock) {
   attribute.needsUpdate = true;
 }
 
-function updateScene(state, camera, phase, progress, clock, poses) {
+function updateScene(state, camera, phase, progress, clock, poses, steadyEffects) {
   const [lead, partner] = poses;
   poseWorker(state.cleaner, lead);
   poseWorker(state.assistant, partner);
@@ -836,7 +836,7 @@ function updateScene(state, camera, phase, progress, clock, poses) {
   state.towels.position.set(0, Math.min(partner.left[1], partner.right[1]) - 0.025, 0.36);
   state.towels.rotation.set(0, Math.sin(progress * 6 + clock * 1.1) * 0.12, Math.sin(clock * 2.0) * 0.073);
 
-  const pulse = (clock * 0.78 + progress * 2.6) % 1;
+  const pulse = steadyEffects ? 0.36 : (clock * 0.78 + progress * 2.6) % 1;
   state.ring.visible = phase < 3;
   state.ring.position.x = phase === 0 ? lead.x : phase === 1 ? lead.x + 0.76 : 2.39;
   state.ring.position.z = phase === 0 ? lead.z : phase === 1 ? lead.z + 0.58 : -2.28;
@@ -844,7 +844,7 @@ function updateScene(state, camera, phase, progress, clock, poses) {
   state.ring.material.opacity = (1 - pulse) * 0.45;
 
   for (const glint of state.glints) {
-    const interval = (clock * 0.61 + glint.offset + progress * 2) % 1;
+    const interval = ((steadyEffects ? 0 : clock * 0.61 + progress * 2) + glint.offset) % 1;
     const visibility = Math.max(0, 1 - Math.abs(interval - 0.48) * 3.3);
     glint.object.visible = phase >= 2;
     glint.object.position.set(
@@ -855,16 +855,16 @@ function updateScene(state, camera, phase, progress, clock, poses) {
     glint.object.quaternion.copy(camera.quaternion);
     glint.object.rotateZ(interval * 0.52);
     glint.object.scale.setScalar((0.16 + visibility * 0.43) * (0.65 + glint.x));
-    glint.material.opacity = visibility * (phase === 3 ? 0.98 : 0.73);
+    glint.material.opacity = visibility * (steadyEffects ? 0.32 : phase === 3 ? 0.98 : 0.73);
   }
 }
 
-function setLights(scene) {
+function setLights(scene, dynamicShadows) {
   scene.add(new THREE.HemisphereLight(0xf9fbff, 0xc9a98c, 2.32));
   const key = new THREE.DirectionalLight(0xffeddb, 3.0);
   key.position.set(1.2, 8.9, 2.4);
   key.target.position.set(-0.7, 0, 0);
-  key.castShadow = true;
+  key.castShadow = dynamicShadows;
   key.shadow.mapSize.set(1024, 1024);
   key.shadow.camera.left = -6.0;
   key.shadow.camera.right = 6.0;
@@ -891,6 +891,8 @@ export function mountScene(host) {
   const pointerTarget = host.closest('[data-workflow-stage]') || host;
   const prefersLessMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+  const touchScreen = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+  const dynamicShadows = !touchScreen;
   let renderer;
 
   try {
@@ -910,13 +912,13 @@ export function mountScene(host) {
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 0.89;
-  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.enabled = dynamicShadows;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.setClearAlpha(0);
 
   const scene = new THREE.Scene();
   const camera = new THREE.OrthographicCamera(-7, 7, 7, -7, 0.01, 55);
-  setLights(scene);
+  setLights(scene, dynamicShadows);
   const state = buildRoom(scene);
   host.append(canvas);
   host.classList.add('scene-ready');
@@ -951,7 +953,9 @@ export function mountScene(host) {
 
     width = nextWidth;
     height = nextHeight;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, width < 520 ? 1.35 : 1.65));
+    const ratioLimit = touchScreen ? 1.25 : (width < 520 ? 1.35 : 1.65);
+    const pixelRatio = Math.min(window.devicePixelRatio || 1, ratioLimit);
+    if (renderer.getPixelRatio() !== pixelRatio) renderer.setPixelRatio(pixelRatio);
     renderer.setSize(width, height, false);
     schedule();
   }
@@ -992,7 +996,7 @@ export function mountScene(host) {
       const previous = choreography(oldPhase, oldProgress, clock);
       poses = poses.map((pose, index) => blendPose(previous[index], pose, transition));
     }
-    updateScene(state, camera, selectedPhase, displayedProgress, reduced ? 0.31 : clock, poses);
+    updateScene(state, camera, selectedPhase, displayedProgress, reduced ? 0.31 : clock, poses, touchScreen || reduced);
     renderer.render(scene, camera);
     if (!reduced) schedule();
   }
