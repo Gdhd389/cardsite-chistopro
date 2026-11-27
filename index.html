@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fc">
+  <meta name="description" content="Чисто.Про — уборка квартир и домов с фиксированной ценой и оплатой после приёмки. Посмотрите, как клинеры работают у вас дома, и подберите уборку.">
+  <title>ЧИСТО.ПРО — уборка квартир и домов</title>
+  <link rel="icon" href="./assets/icon.png" type="image/png">
+  <link rel="stylesheet" href="./font.css">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./workflow.css">
+  <script type="module" src="./workflow.js"></script>
+  <script type="module" src="./interactions.js"></script>
+  <script type="module" src="./main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">К основному содержанию</a>
+  <header class="site-header" id="top">
+    <div class="shell header-inner">
+      <a class="brand" href="#top" aria-label="Чисто.Про — на главную">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span>ЧИСТО<span class="brand-period">.</span>ПРО</span>
+      </a>
+      <button class="menu-toggle" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Открыть меню"><span></span><span></span></button>
+      <nav class="site-nav" id="site-nav" data-menu aria-label="Основная навигация">
+        <a href="#process">Как работаем</a>
+        <a href="#services">Виды уборки</a>
+        <a href="#faq">Вопросы</a>
+      </nav>
+      <button class="button button--outline header-cta" type="button" data-contact-open>Рассчитать стоимость</button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero shell" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="hero-kicker"><span class="mini-spark" aria-hidden="true"></span> Профессиональный клининг</p>
+        <h1 id="hero-title">Чистый дом.<br><span>Лёгкий день.</span></h1>
+        <p class="hero-description">Уборка квартир и домов по фиксированной цене. Привезём оборудование и экохимию. Вы платите после приёмки.</p>
+        <div class="hero-actions">
+          <button class="button button--primary" type="button" data-contact-open>Рассчитать уборку</button>
+          <a class="hero-play" href="#process"><span class="play-icon" aria-hidden="true"></span> Как мы работаем</a>
+        </div>
+      </div>
+      <div class="hero-media" data-hero-media>
+        <img class="hero-photo" src="./assets/cleaner-hero.webp" srcset="./assets/cleaner-hero-small.webp 768w, ./assets/cleaner-hero.webp 1536w" sizes="(max-width: 670px) calc(100vw - 44px), (max-width: 1440px) 48vw, 670px" width="1536" height="1024" alt="Клинер протирает журнальный столик в светлой гостиной" fetchpriority="high">
+        <span class="hero-light" aria-hidden="true"></span>
+        <span class="photo-spark photo-spark--large" aria-hidden="true"></span>
+        <span class="photo-spark photo-spark--small" aria-hidden="true"></span>
+        <div class="hero-note">
+          <span class="hero-note-icon icon icon-check" aria-hidden="true"></span>
+          <div><strong>Оплата после приёмки</strong><span>Проверяете результат и оплачиваете</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="shell trust-wrap">
+      <ul class="trust-strip" aria-label="Что мы гарантируем">
+        <li><span class="icon icon-tag" aria-hidden="true"></span><span>Фиксируем цену</span></li>
+        <li><span class="icon icon-kit" aria-hidden="true"></span><span>Привозим инвентарь</span></li>
+        <li><span class="icon icon-leaf" aria-hidden="true"></span><span>Используем экохимию</span></li>
+      </ul>
+    </div>
+
+    <section class="workflow" id="process" aria-labelledby="workflow-title">
+      <div class="workflow-shell">
+        <header class="workflow-intro">
+          <h2 id="workflow-title">Как мы убираем<br>ваш дом</h2>
+          <p data-workflow-instructions>Посмотрите, как специалист работает у вас дома на каждом из четырёх этапов.</p>
+        </header>
+        <div class="workflow-track" data-workflow>
+          <div class="workflow-layout">
+            <div class="workflow-chapters" role="group" aria-label="Этапы уборки">
+              <button class="workflow-chapter" type="button" data-workflow-step="0">
+                <span class="workflow-step-index" aria-hidden="true">01</span>
+                <span class="workflow-step-text">
+                  <strong>Готовим инвентарь</strong>
+                  <span>Осматриваем комнаты и подбираем средства для ваших покрытий.</span>
+                </span>
+              </button>
+              <button class="workflow-chapter" type="button" data-workflow-step="1">
+                <span class="workflow-step-index" aria-hidden="true">02</span>
+                <span class="workflow-step-text">
+                  <strong>Убираем полы</strong>
+                  <span>Пылесосим вдоль плинтусов, под мебелью и у порогов.</span>
+                </span>
+              </button>
+              <button class="workflow-chapter" type="button" data-workflow-step="2">
+                <span class="workflow-step-index" aria-hidden="true">03</span>
+                <span class="workflow-step-text">
+                  <strong>Чистим поверхности</strong>
+                  <span>Протираем столешницы, фасады и места, которых часто касаются руками.</span>
+                </span>
+              </button>
+              <button class="workflow-chapter" type="button" data-workflow-step="3">
+                <span class="workflow-step-index" aria-hidden="true">04</span>
+                <span class="workflow-step-text">
+                  <strong>Проверяем результат</strong>
+                  <span>Проходим по комнатам с чек-листом и сдаём уборку.</span>
+                </span>
+              </button>
+            </div>
+            <figure class="workflow-stage" data-workflow-stage data-phase="0" aria-label="Интерактивная 3D-сцена уборки квартиры">
+              <div class="workflow-atmosphere" aria-hidden="true"></div>
+              <div class="workflow-scene" data-workflow-scene aria-hidden="true">
+                <div class="workflow-fallback">
+                  <div class="workflow-fallback-floor"></div>
+                  <div class="workflow-fallback-wall"></div>
+                  <div class="workflow-fallback-furniture"></div>
+                  <div class="workflow-fallback-worker"></div>
+                </div>
+              </div>
+              <div class="workflow-stage-top" aria-hidden="true">
+                <span class="workflow-stage-label"><span></span> 3D-сцена</span>
+                <div class="workflow-segments">
+                  <span></span><span></span><span></span><span></span>
+                </div>
+                <span class="workflow-scene-count"><span data-workflow-count>01</span> / 04</span>
+              </div>
+              <figcaption class="workflow-stage-caption">
+                <span class="workflow-tool" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </span>
+                <span>
+                  <strong data-workflow-tool>Инвентарь и средства</strong>
+                  <span data-workflow-details>Осматриваем комнаты и подбираем средства для ваших покрытий.</span>
+                </span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="services shell" id="services" aria-labelledby="services-title">
+      <div class="section-head" data-reveal>
+        <div>
+          <p class="eyebrow">Услуги и цены</p>
+          <h2 id="services-title">Выберите уборку</h2>
+        </div>
+        <p>Согласуем задачу и стоимость до приезда. Всё необходимое привезём с собой.</p>
+      </div>
+      <div class="service-grid">
+        <article class="service-card" data-reveal>
+          <div class="service-card-top">
+            <span class="service-symbol"><span class="icon icon-leaf" aria-hidden="true"></span></span>
+          </div>
+          <h3>Поддерживающая</h3>
+          <p>Для регулярной чистоты и порядка.</p>
+          <p class="price"><span>от</span> 2 900 <span>₽</span></p>
+          <ul class="tick-list">
+            <li>Сухая и влажная уборка полов</li>
+            <li>Чистка сантехники и зеркал</li>
+            <li>Вынос мусора до 10 кг</li>
+          </ul>
+          <button class="button button--outline" type="button" data-contact-open data-service="regular" aria-label="Рассчитать поддерживающую уборку">Рассчитать</button>
+        </article>
+        <article class="service-card service-card--featured" data-reveal>
+          <div class="service-card-top">
+            <span class="service-symbol"><span class="icon icon-spark" aria-hidden="true"></span></span>
+          </div>
+          <h3>Генеральная</h3>
+          <p>Для кухни, шкафов и труднодоступных мест.</p>
+          <p class="price"><span>от</span> 5 500 <span>₽</span></p>
+          <ul class="tick-list">
+            <li>Мойка поверхностей до потолка</li>
+            <li>Обезжиривание кухни и техники</li>
+            <li>Мойка шкафов внутри и окон</li>
+          </ul>
+          <button class="button button--white" type="button" data-contact-open data-service="deep" aria-label="Рассчитать генеральную уборку">Рассчитать</button>
+        </article>
+        <article class="service-card" data-reveal>
+          <div class="service-card-top">
+            <span class="service-symbol"><span class="icon icon-kit" aria-hidden="true"></span></span>
+          </div>
+          <h3>После ремонта</h3>
+          <p>Чтобы заехать в чистое пространство.</p>
+          <p class="price"><span>от</span> 7 900 <span>₽</span></p>
+          <ul class="tick-list">
+            <li>Удаление строительной пыли</li>
+            <li>Очистка следов краски и скотча</li>
+            <li>Мойка панорамных окон и лоджии</li>
+          </ul>
+          <button class="button button--outline" type="button" data-contact-open data-service="post-renovation" aria-label="Рассчитать уборку после ремонта">Рассчитать</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="quality shell" aria-labelledby="quality-title">
+      <div class="quality-image" data-reveal>
+        <img src="./assets/reference-room.webp" width="1024" height="1024" loading="lazy" alt="Гостиная после уборки">
+      </div>
+      <div class="quality-content" data-reveal>
+        <p class="eyebrow">Отношение к дому</p>
+        <h2 id="quality-title">Бережно к каждой детали</h2>
+        <dl class="quality-list">
+          <div><dt>Проверенные клинеры</dt><dd>Клинеры проходят обучение перед выездом к клиентам.</dd></div>
+          <div><dt>Средства под тип поверхности</dt><dd>Подбираем средства для дерева, камня, стекла и других материалов.</dd></div>
+          <div><dt>Приёмка вместе с вами</dt><dd>Сверяем результат с согласованными задачами по комнатам.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="faq shell" id="faq" aria-labelledby="faq-title">
+      <div class="faq-heading" data-reveal>
+        <p class="eyebrow">Перед уборкой</p>
+        <h2 id="faq-title">Частые вопросы</h2>
+      </div>
+      <div class="faq-list" data-reveal>
+        <details>
+          <summary>Что входит в стоимость уборки?</summary>
+          <p>Работа клинеров, оборудование и моющие средства. Список задач зависит от вида уборки. Итоговую сумму согласуем заранее.</p>
+        </details>
+        <details>
+          <summary>Нужно ли покупать моющие средства?</summary>
+          <p>Клинеры привозят свой инвентарь и средства. Сообщите заранее, если у вас есть чувствительность к ароматам или особые требования к уходу за поверхностями.</p>
+        </details>
+        <details>
+          <summary>Когда оплачивать уборку?</summary>
+          <p>После приёмки. Клинеры покажут результат, а вы сможете проверить, что весь согласованный список работ выполнен.</p>
+        </details>
+        <details>
+          <summary>Как выбрать вид уборки?</summary>
+          <p>Поддерживающая подходит для регулярного ухода, генеральная — для тщательной очистки кухни, техники и шкафов, а послеремонтная — для удаления строительной пыли и следов отделки.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="shell closing" aria-labelledby="closing-title">
+      <div class="closing-panel" data-reveal>
+        <span class="closing-glint" aria-hidden="true"></span>
+        <div>
+          <h2 id="closing-title">Освободите день для себя</h2>
+          <p>Выберите вид уборки и укажите площадь, чтобы составить заявку.</p>
+        </div>
+        <button class="button button--white" type="button" data-contact-open>Рассчитать уборку</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contacts">
+    <div class="shell">
+      <div class="footer-main">
+        <div class="footer-identity">
+          <a class="brand footer-brand" href="#top" aria-label="Чисто.Про — к началу страницы">
+            <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <span>ЧИСТО<span class="brand-period">.ПРО</span></span>
+          </a>
+          <p>Уборка квартир в Краснодаре<br>Ежедневно 08:00–22:00</p>
+        </div>
+
+        <nav class="footer-nav" aria-label="Навигация в подвале">
+          <a href="#process">Как работаем</a>
+          <a href="#services">Виды уборки</a>
+          <a href="#faq">Вопросы</a>
+        </nav>
+
+        <address class="footer-contact">
+          <a class="footer-phone" href="tel:+79996776767">+7 (999) 677-67-67</a>
+          <div class="footer-messengers">
+            <a href="https://t.me/+79996776767">Telegram</a>
+            <a href="https://wa.me/79996776767">WhatsApp</a>
+          </div>
+        </address>
+      </div>
+      <div class="footer-legal">
+        <span>© 2026 ЧИСТО.ПРО</span>
+        <details class="footer-privacy">
+          <summary>Политика конфиденциальности</summary>
+          <p>Форма обрабатывает введённые данные в браузере и готовит черновик заявки для копирования или скачивания. При обращении через Telegram или WhatsApp данные обрабатываются по правилам выбранного сервиса.</p>
+        </details>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
